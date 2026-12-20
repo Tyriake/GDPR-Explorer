@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDPR Explorer</title>
+<meta name="description" content="Il Regolamento (UE) 2016/679 (GDPR) in italiano, articolo per articolo: considerando correlati, rinvii cliccabili, giurisprudenza essenziale e ricerca nel testo.">
+<meta name="claude:search" content="Consultazione interattiva del Regolamento (UE) 2016/679 (GDPR) in italiano: indice per capi e sezioni, una pagina per ogni articolo, considerando correlati, rinvii tra articoli cliccabili, giurisprudenza essenziale e ricerca nel testo. Pagina in blu europeo con una mappa dei 99 articoli. Simile all'AI Act Explorer, ma per la protezione dei dati.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#141a2e,#e9ecf6);--mute:light-dark(#5a6178,#a3aac2);--line:light-dark(#dfe3ee,#262d4a);--soft:light-dark(#f2f4fa,#131a36);--eu:#003399;--eu2:light-dark(#0a2a7a,#0a1a55);--gold:#ffcc00;--link:light-dark(#0039a6,#9db7ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--eu);color:#fff;padding:14px max(4vw,16px);position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;font-size:19px;margin-right:auto}
+.brand svg{flex:none}
+.brand small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.sbox{position:relative;flex:1 1 280px;max-width:520px}
+.sbox input{width:100%;height:44px;border:0;border-radius:8px;padding:0 14px 0 40px;font-size:16px;background:#fff;color:#141a2e}
+.sbox svg{position:absolute;left:12px;top:12px;pointer-events:none}
+#menu{display:none;height:44px;padding:0 14px;border:1px solid #ffffff66;background:transparent;color:#fff;border-radius:8px;cursor:pointer}
+@media(max-width:899px){#menu{display:block}}
+</style>
+<header>
+  <a class="brand" href="#home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><g fill="#ffcc00"></g></svg>
+    <span>GDPR Explorer<small>Regolamento (UE) 2016/679</small></span>
+  </a>
+  <div class="sbox">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#5a6178" stroke-width="2"/><path d="M15 15l6 6" stroke="#5a6178" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="Cerca nel testo, oppure «art 6», «c 47»" aria-label="Cerca nel GDPR" autocomplete="off">
+  </div>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Indice</button>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:1320px;margin:0 auto}
+nav#nav{border-right:1px solid var(--line);padding:18px 14px 40px;position:sticky;top:72px;max-height:calc(100vh - 72px);overflow:auto;font-size:14.5px}
+nav details{margin-bottom:4px}
+nav summary{cursor:pointer;padding:7px 8px;border-radius:6px;font-weight:600;list-style:none;display:flex;gap:8px}
+nav summary::-webkit-details-marker{display:none}
+nav summary span{color:var(--mute);font-weight:500;flex:none;width:3.2em}
+nav summary:hover{background:var(--soft)}
+nav summary small{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:1px}
+nav .sec{color:var(--mute);font-size:13px;padding:8px 8px 2px 14px}
+nav a.na{display:flex;gap:8px;padding:5px 8px 5px 14px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.35}
+nav a.na b{font-weight:500;color:var(--mute);flex:none;width:2.2em;text-align:right}
+nav a.na:hover{background:var(--soft)}
+nav a.na.on{background:var(--eu);color:#fff}nav a.na.on b{color:var(--gold)}
+nav .top{display:block;padding:7px 8px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:6px}
+nav .top:hover{background:var(--soft)}
+@media(max-width:899px){.wrap{grid-template-columns:minmax(0,1fr)}nav#nav{display:none;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}nav#nav.open{display:block}}
+main{padding:28px max(4vw,16px) 64px;min-height:70vh}
+</style>
+<div class="wrap">
+<nav id="nav" aria-label="Indice del regolamento">
+  <a class="top" href="#home">Panoramica</a>
+  <a class="top" href="#considerando">Considerando (1–173)</a>
+  <div id="navlist"></div>
+</nav>
+
+<style>
+.hero{background:var(--eu2);color:#fff;border-radius:14px;padding:clamp(20px,3vw,36px);margin-bottom:28px}
+.hero h1{font:600 clamp(30px,4.6vw,48px)/1.05 Spectral,Georgia,serif;margin:0 0 10px}
+.hero p{max-width:62ch;margin:0 0 20px;opacity:.9}
+.map{display:grid;gap:10px}
+.mrow{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;align-items:start}
+.mrow>a{color:var(--gold);text-decoration:none;font-weight:600;font-size:13.5px;padding-top:7px}
+.cells{display:flex;flex-wrap:wrap;gap:5px}
+.cells a{width:34px;height:34px;display:grid;place-items:center;border-radius:6px;background:#ffffff1f;color:#fff;text-decoration:none;font-size:13px;font-weight:500}
+.cells a:hover,.cells a:focus-visible{background:var(--gold);color:#0a1a55}
+.cells a.k{background:#ffffff3d;box-shadow:inset 0 -3px 0 var(--gold)}
+.legend{font-size:13px;opacity:.85;margin-top:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;background:#ffffff3d;box-shadow:inset 0 -3px 0 var(--gold);vertical-align:-2px;margin-right:6px}
+h2.h{font:600 26px/1.15 Spectral,Georgia,serif;margin:34px 0 12px}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.keys a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}
+.keys a:hover{border-color:var(--eu)}
+.keys b{display:block;color:var(--link);font-size:13.5px}
+.chap{border-top:1px solid var(--line);padding:14px 0}
+.chap h3{margin:0 0 6px;font:600 19px/1.25 Spectral,Georgia,serif}
+.chap h3 a{color:var(--ink);text-decoration:none}
+.chap h4{margin:10px 0 4px;font-size:13.5px;color:var(--mute);font-weight:500}
+.alist{list-style:none;margin:0;padding:0;columns:2 300px;column-gap:28px}
+.alist li{break-inside:avoid;padding:3px 0}
+.alist a{color:var(--ink);text-decoration:none}.alist a:hover{color:var(--link);text-decoration:underline}
+.alist b{color:var(--mute);font-weight:500;display:inline-block;width:3.2em}
+</style>
+
+<style>
+.crumb{font-size:14px;color:var(--mute);margin-bottom:6px}
+.crumb a{color:var(--mute)}
+.art{max-width:760px}
+.art h1{font:600 clamp(30px,4vw,44px)/1.08 Spectral,Georgia,serif;margin:0 0 6px}
+.art h1 small{display:block;font:500 15px Inter,sans-serif;color:var(--link);margin-bottom:6px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
+.btn{height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;font-size:14.5px}
+.btn:hover{border-color:var(--eu)}
+.txt{font:17.5px/1.65 Spectral,Georgia,serif}
+.txt p{margin:0 0 .7em}
+.par{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px;margin-bottom:.9em}
+.parn{font-weight:600;color:var(--link)}
+.list{margin:.2em 0 .8em}
+.pt{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:2px;margin-bottom:.35em}
+.pn{color:var(--mute)}
+.term{font-weight:600}
+a.xr{text-decoration-color:color-mix(in srgb,var(--link) 40%,transparent);text-underline-offset:3px}
+mark{background:color-mix(in srgb,var(--gold) 55%,transparent);color:inherit;border-radius:2px}
+.box{margin-top:30px;border-top:2px solid var(--eu);padding-top:14px}
+.box h2{font:600 21px/1.2 Spectral,Georgia,serif;margin:0 0 4px}
+.box .note{font-size:13.5px;color:var(--mute);margin:0 0 12px}
+.rc{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--bg)}
+.rc summary{cursor:pointer;padding:11px 14px;display:flex;gap:10px;align-items:baseline;list-style:none}
+.rc summary::-webkit-details-marker{display:none}
+.rc summary b{color:var(--link);flex:none;font-weight:600}
+.rc summary span{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc[open] summary span{white-space:normal}
+.rc .rb{padding:0 14px 12px;font:16.5px/1.6 Spectral,Georgia,serif}
+.rc .rb p{margin:0 0 .5em}
+.case{display:grid;grid-template-columns:minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line)}
+.case b{font-weight:600}.case span{color:var(--mute);font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:34px;flex-wrap:wrap}
+.pager a{flex:1 1 220px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-size:14.5px}
+.pager a small{display:block;color:var(--mute)}
+.pager a.nx{text-align:right}
+.rlist .row{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.rlist .row b{color:var(--link);font-weight:600}
+.rlist .row span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:var(--ink)}
+.res{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.res b{color:var(--link);font-weight:600;font-size:14.5px}
+.res div{font:16px/1.55 Spectral,Georgia,serif;margin-top:3px}
+.empty{color:var(--mute)}
+#load{color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:22px max(4vw,16px) 40px;color:var(--mute);font-size:13.5px;max-width:1320px;margin:0 auto}
+footer p{max-width:90ch;margin:0 0 6px}
+</style>
+<main id="main">
+  <p id="load">Caricamento del testo del regolamento…</p>
+</main>
+</div>
+
+<footer>
+  <p>Testo: Regolamento (UE) 2016/679, versione italiana consolidata al 23 maggio 2018 (GU L 119 del 4.5.2016, con le rettifiche fino alla GU L 127 del 23.5.2018), dai file Formex dell'Ufficio delle pubblicazioni dell'UE. Fa fede solo il testo pubblicato nella Gazzetta ufficiale.</p>
+  <p>I considerando correlati seguono i riferimenti della versione annotata del Garante per la protezione dei dati personali e hanno valore indicativo. I rinvii tra articoli sono collegati in automatico. La giurisprudenza è una selezione essenziale, non esaustiva.</p>
+  <p>Progetto personale a scopo di studio, senza valore di consulenza legale. <a href="privacy.html">Informativa privacy</a></p>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const main = $('#main'), nav = $('#nav'), q = $('#q');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const strip = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const KEY = [4,5,6,7,9,13,15,17,21,22,24,25,26,28,32,33,35,37,44,46,49,77,82,83];
+
+// EU stars in the logo
+{
+  const g = document.querySelector('.brand svg g'); let s = '';
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, x = 17 + 12 * Math.sin(a), y = 17 - 12 * Math.cos(a);
+    s += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="1.9"/>`; }
+  g.innerHTML = s;
+}
+
+let D, A = {}, R = {}, order = [], idx = [];
+
+function chapterOf(n) { return A[n].ch; }
+
+function buildNav() {
+  $('#navlist').innerHTML = D.chapters.map((c, i) => {
+    const arts = a => a.map(x => `<a class="na" href="#art-${x.n}" data-n="${x.n}"><b>${x.n}</b><span>${esc(x.t)}</span></a>`).join('');
+    const body = c.sections.length
+      ? c.sections.map(s => `<div class="sec">${esc(s.ti)} · ${esc(s.t)}</div>${arts(s.arts)}`).join('')
+      : arts(c.arts);
+    const all = c.arts.concat(...c.sections.map(s => s.arts)), f = all[0].n, l = all[all.length - 1].n;
+    return `<details data-c="${i}"><summary><span>${esc(c.ti.replace('CAPO ', ''))}</span><div>${esc(c.t)}<small>${f === l ? `Art. ${f}` : `Artt. ${f}–${l}`}</small></div></summary>${body}</details>`;
+  }).join('');
+}
+
+function markNav(n) {
+  nav.querySelectorAll('a.na.on').forEach(a => a.classList.remove('on'));
+  if (n == null) return;
+  const a = nav.querySelector(`a.na[data-n="${n}"]`); if (!a) return;
+  a.classList.add('on'); const d = a.closest('details'); if (d) d.open = true;
+  if (innerWidth >= 900) a.scrollIntoView({block: 'nearest'});
+}
+
+function home() {
+  markNav(null);
+  const map = D.chapters.map((c, i) => {
+    const all = c.arts.concat(...c.sections.map(s => s.arts));
+    return `<div class="mrow"><a href="#capo-${i + 1}" title="${esc(c.t)}">Capo ${esc(c.ti.replace('CAPO ', ''))}</a><div class="cells">${
+      all.map(a => `<a href="#art-${a.n}" class="${KEY.includes(a.n) ? 'k' : ''}" title="Art. ${a.n} · ${esc(a.t)}" aria-label="Articolo ${a.n}: ${esc(a.t)}">${a.n}</a>`).join('')}</div></div>`;
+  }).join('');
+  const keys = KEY.map(n => `<a href="#art-${n}"><b>Articolo ${n}</b>${esc(A[n].t)}</a>`).join('');
+  const chaps = D.chapters.map((c, i) => {
+    const li = a => `<ul class="alist">${a.map(x => `<li><a href="#art-${x.n}"><b>Art. ${x.n}</b>${esc(x.t)}</a></li>`).join('')}</ul>`;
+    return `<section class="chap"><h3><a href="#capo-${i + 1}">${esc(c.ti)} · ${esc(c.t)}</a></h3>${
+      c.sections.length ? c.sections.map(s => `<h4>${esc(s.ti)} · ${esc(s.t)}</h4>${li(s.arts)}`).join('') : li(c.arts)}</section>`;
+  }).join('');
+  main.innerHTML = `<section class="hero"><h1>Il GDPR, articolo per articolo</h1>
+    <p>Gli 11 capi e i 99 articoli del Regolamento generale sulla protezione dei dati, con i considerando correlati, i rinvii interni cliccabili e la giurisprudenza essenziale. Scegli un articolo dalla mappa o cerca nel testo.</p>
+    <div class="map">${map}</div><div class="legend"><i></i>articoli chiave</div></section>
+    <h2 class="h">Articoli chiave</h2><div class="keys">${keys}</div>
+    <h2 class="h">Indice completo</h2>${chaps}`;
+}
+
+function chapter(i) {
+  const c = D.chapters[i - 1]; if (!c) return home();
+  markNav(null); const d = nav.querySelector(`details[data-c="${i - 1}"]`); if (d) d.open = true;
+  const li = a => `<ul class="alist">${a.map(x => `<li><a href="#art-${x.n}"><b>Art. ${x.n}</b>${esc(x.t)}</a></li>`).join('')}</ul>`;
+  main.innerHTML = `<div class="art"><div class="crumb"><a href="#home">GDPR</a></div>
+    <h1><small>${esc(c.ti)}</small>${esc(c.t)}</h1>
+    ${c.sections.length ? c.sections.map(s => `<h2 class="h" style="font-size:20px">${esc(s.ti)} · ${esc(s.t)}</h2>${li(s.arts)}`).join('') : li(c.arts)}
+    <div class="pager">${i > 1 ? `<a href="#capo-${i - 1}"><small>Capo precedente</small>${esc(D.chapters[i - 2].t)}</a>` : ''}${i < D.chapters.length ? `<a class="nx" href="#capo-${i + 1}"><small>Capo successivo</small>${esc(D.chapters[i].t)}</a>` : ''}</div></div>`;
+}
+
+function recCard(n, open) {
+  const r = R[n]; if (!r) return '';
+  return `<details class="rc"${open ? ' open' : ''}><summary><b>(${n})</b><span>${esc(strip(r.html).slice(0, 160))}</span></summary>
+    <div class="rb">${r.html}<p><a href="#cons-${n}">Apri il considerando ${n}</a></p></div></details>`;
+}
+
+function article(n) {
+  const a = A[n]; if (!a) return home();
+  markNav(n);
+  const c = D.chapters[a.ci];
+  const crumb = `<a href="#home">GDPR</a> › <a href="#capo-${a.ci + 1}">${esc(c.ti)} · ${esc(c.t)}</a>${a.sec ? ` › ${esc(a.sec.ti)}` : ''}`;
+  const recs = a.rec.length
+    ? `<section class="box"><h2>Considerando correlati</h2><p class="note">${a.rec.length} considerando, secondo i riferimenti della versione annotata del Garante.</p>${a.rec.map(r => recCard(r)).join('')}</section>` : '';
+  const cases = a.cases
+    ? `<section class="box"><h2>Giurisprudenza essenziale</h2><p class="note">Corte di giustizia dell'UE. Selezione, non esaustiva.</p>${a.cases.map(k => `<div class="case"><div><b>${esc(k.name)}</b> <span>· causa ${esc(k.num)}, ${k.y}</span></div><div>${esc(k.s)}</div></div>`).join('')}</section>` : '';
+  const i = order.indexOf(n), p = order[i - 1], x = order[i + 1];
+  main.innerHTML = `<article class="art"><div class="crumb">${crumb}</div>
+    <h1><small>Articolo ${n}</small>${esc(a.t)}</h1>
+    <div class="tools"><button class="btn" type="button" id="copy">Copia testo</button></div>
+    <div class="txt" id="body">${a.html}</div>${cases}${recs}
+    <div class="pager">${p ? `<a href="#art-${p}"><small>‹ Articolo ${p}</small>${esc(A[p].t)}</a>` : ''}${x ? `<a class="nx" href="#art-${x}"><small>Articolo ${x} ›</small>${esc(A[x].t)}</a>` : ''}</div></article>`;
+  $('#copy').addEventListener('click', e => {
+    const t = `Regolamento (UE) 2016/679, articolo ${n} – ${a.t}\n\n` + $('#body').innerText.trim();
+    navigator.clipboard.writeText(t).then(() => { e.target.textContent = 'Copiato'; setTimeout(() => e.target.textContent = 'Copia testo', 1600); }, () => { e.target.textContent = 'Copia non riuscita'; });
+  });
+}
+
+function recital(n) {
+  const r = R[n]; if (!r) return recitals();
+  markNav(null);
+  const arts = r.arts.length
+    ? `<section class="box"><h2>Articoli collegati</h2><p class="note">Articoli che richiamano questo considerando nella versione annotata del Garante.</p><ul class="alist">${r.arts.map(a => `<li><a href="#art-${a}"><b>Art. ${a}</b>${esc(A[a].t)}</a></li>`).join('')}</ul></section>` : '';
+  main.innerHTML = `<article class="art"><div class="crumb"><a href="#home">GDPR</a> › <a href="#considerando">Considerando</a></div>
+    <h1><small>Considerando</small>(${n})</h1>
+    <div class="txt">${r.html}</div>${arts}
+    <div class="pager">${n > 1 ? `<a href="#cons-${n - 1}"><small>‹ Considerando ${n - 1}</small>${esc(strip(R[n - 1].html).slice(0, 70))}…</a>` : ''}${n < 173 ? `<a class="nx" href="#cons-${n + 1}"><small>Considerando ${n + 1} ›</small>${esc(strip(R[n + 1].html).slice(0, 70))}…</a>` : ''}</div></article>`;
+}
+
+function recitals() {
+  markNav(null);
+  main.innerHTML = `<div class="art"><div class="crumb"><a href="#home">GDPR</a></div><h1><small>Preambolo</small>Considerando</h1>
+    <p class="empty">I 173 considerando spiegano le ragioni delle norme e guidano l'interpretazione degli articoli.</p>
+    <div class="rlist">${D.recitals.map(r => `<a class="row" href="#cons-${r.n}"><b>(${r.n})</b><span>${esc(strip(r.html))}</span></a>`).join('')}</div></div>`;
+}
+
+function hl(text, terms) {
+  let out = esc(text);
+  for (const t of terms) {
+    if (t.length < 2) continue;
+    const re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    out = out.replace(re, '<mark>$1</mark>');
+  }
+  return out;
+}
+
+function snippet(text, terms) {
+  const n = norm(text); let at = n.indexOf(norm(terms.join(' ')));
+  if (at < 0) for (const t of terms) { const i = n.indexOf(norm(t)); if (i >= 0 && (at < 0 || i < at)) at = i; }
+  const s = Math.max(0, at - 90), e = Math.min(text.length, (at < 0 ? 0 : at) + 210);
+  return (s > 0 ? '…' : '') + text.slice(s, e) + (e < text.length ? '…' : '');
+}
+
+let prevHash = '#home';
+function search(raw) {
+  const v = raw.trim();
+  if (!v) { route(); return; }
+  let m = v.match(/^(?:art(?:icolo)?\.?\s*)?(\d{1,2})$/i);
+  const jumps = [];
+  if (m && A[+m[1]]) jumps.push(`<a class="res" href="#art-${m[1]}"><b>Vai all'articolo ${m[1]}</b><div>${esc(A[+m[1]].t)}</div></a>`);
+  m = v.match(/^(?:c|cons|considerando)\.?\s*(\d{1,3})$/i);
+  if (m && R[+m[1]]) jumps.push(`<a class="res" href="#cons-${m[1]}"><b>Vai al considerando ${m[1]}</b><div>${esc(strip(R[+m[1]].html).slice(0, 140))}…</div></a>`);
+  const terms = v.split(/\s+/).filter(Boolean), nt = terms.map(norm);
+  let hits = [];
+  if (v.length >= 3) {
+    for (const it of idx) {
+      if (nt.every(t => it.n.includes(t))) {
+        let score = it.kind === 'a' ? 2 : 1; if (it.n.includes(norm(v))) score += 3;
+        if (it.title && nt.every(t => norm(it.title).includes(t))) score += 4;
+        hits.push([score, it]);
+      }
+    }
+    hits.sort((a, b) => b[0] - a[0]);
+  }
+  const total = hits.length; hits = hits.slice(0, 80);
+  markNav(null);
+  main.innerHTML = `<div class="art"><h1 style="font-size:30px"><small>Ricerca</small>«${esc(v)}»</h1>
+    <p class="empty">${v.length < 3 && !jumps.length ? 'Scrivi almeno tre lettere.' : total ? `${total} risultati${total > 80 ? ', mostrati i primi 80' : ''}, ordinati per pertinenza.` : jumps.length ? '' : 'Nessun risultato. Prova con meno parole o senza accenti.'}</p>
+    ${jumps.join('')}${hits.map(([, it]) => `<a class="res" href="${it.href}"><b>${esc(it.label)}</b><div>${hl(snippet(it.text, terms), terms)}</div></a>`).join('')}</div>`;
+}
+
+function route() {
+  const h = location.hash || '#home'; let m;
+  if (q.value && document.activeElement !== q) q.value = '';
+  if ((m = h.match(/^#art-(\d{1,2})$/))) article(+m[1]);
+  else if ((m = h.match(/^#cons-(\d{1,3})$/))) recital(+m[1]);
+  else if ((m = h.match(/^#capo-(\d{1,2})$/))) chapter(+m[1]);
+  else if (h === '#considerando') recitals();
+  else home();
+  if (!/^#/.test(h) || h !== prevHash) scrollTo(0, 0);
+  prevHash = h;
+  nav.classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false');
+}
+
+async function load() {
+  const res = await fetch('gdpr.json');
+  const reader = res.body.getReader(); const chunks = []; let got = 0;
+  for (;;) { const {done, value} = await reader.read(); if (done) break; chunks.push(value); got += value.length;
+    $('#load') && ($('#load').textContent = `Caricamento del testo del regolamento… ${Math.round(got / 1024)} KB`); }
+  const buf = new Uint8Array(got); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
+  D = JSON.parse(new TextDecoder().decode(buf));
+  D.chapters.forEach((c, ci) => {
+    c.arts.forEach(a => { a.ci = ci; A[a.n] = a; });
+    c.sections.forEach(s => s.arts.forEach(a => { a.ci = ci; a.sec = s; A[a.n] = a; }));
+  });
+  order = Object.keys(A).map(Number).sort((a, b) => a - b);
+  D.recitals.forEach(r => R[r.n] = r);
+  for (const n of order) {
+    const a = A[n], tmp = document.createElement('div'); tmp.innerHTML = a.html;
+    const pars = tmp.querySelectorAll('.par');
+    const parts = pars.length ? [...pars].map(p => [p.querySelector('.parn').textContent.replace('.', ''), strip(p.querySelector('.parb').innerHTML)]) : [['', strip(a.html)]];
+    parts.forEach(([pn, t], i) => {
+      const text = t;
+      idx.push({kind: 'a', href: `#art-${n}`, label: `Articolo ${n}${pn ? ', par. ' + pn : ''} · ${a.t}`, title: i === 0 ? a.t : '', text, n: norm(text + ' ' + (i === 0 ? a.t : ''))});
+    });
+  }
+  for (const r of D.recitals) { const text = strip(r.html); idx.push({kind: 'r', href: `#cons-${r.n}`, label: `Considerando ${r.n}`, text, n: norm(text)}); }
+  buildNav(); route();
+}
+
+let tmr;
+q.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => D && search(q.value), 160); });
+q.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { q.value = ''; route(); q.blur(); }
+  if (e.key === 'Enter') { const a = main.querySelector('a.res'); if (a) { q.value = ''; location.hash = a.getAttribute('href'); if (location.hash === a.getAttribute('href')) route(); } }
+});
+main.addEventListener('click', e => { if (e.target.closest('a.res')) q.value = ''; });
+addEventListener('hashchange', route);
+$('#menu').addEventListener('click', () => { const o = nav.classList.toggle('open'); $('#menu').setAttribute('aria-expanded', String(o)); });
+addEventListener('claude:export', e => { if (!D) return;
+  e.detail.setRows('#main', order.map(n => ({Articolo: String(n), Titolo: A[n].t, Testo: strip(A[n].html)}))); });
+
+load().catch(() => { main.innerHTML = '<p class="empty">Non è stato possibile caricare il testo del regolamento. Ricarica la pagina.</p>'; });
+}
+</script>
+</body>
+</html>
