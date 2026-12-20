@@ -2,6 +2,10 @@
 
 Sito statico per consultare il Regolamento (UE) 2016/679 in italiano.
 
+## Indirizzo
+
+https://tyriake.github.io/GDPR-Explorer/
+
 ## Contenuto della cartella
 
 - `index.html`: il sito
